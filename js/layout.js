@@ -43,6 +43,7 @@
           ${NAV_LINKS.filter(l => l.nav !== 'home').map(l => '<a href="' + l.href + '" data-nav="' + l.nav + '" aria-label="' + l.label + '" data-tooltip="' + l.label + '" title="' + l.label + '">' + l.icon + '</a>').join('')}
         </div>
         <div class="nav-actions">
+          <a class="btn ghost nav-vscode" href="https://marketplace.visualstudio.com/items?itemName=NotY215.vayu-Official" target="_blank" rel="noopener">VS Code Extension</a>
           <a class="btn primary nav-download" href="https://github.com/NotY215/Vayu/releases/download/V0.1-Alpha/Vayu-Alpha-Release-V01.zip" data-vayu-download>↓ Download</a>
           <a class="btn primary nav-patreon" href="https://www.patreon.com/cw/Ficzo" target="_blank" rel="noopener">Patreon</a>
         </div>
@@ -97,6 +98,7 @@
           '<span class="nav-drawer-link-arrow">›</span></a>').join('')}
       </div>
       <div class="nav-drawer-actions">
+        <a class="btn primary" href="https://marketplace.visualstudio.com/items?itemName=NotY215.vayu-Official" target="_blank" rel="noopener">Install Vayu Official for VS Code</a>
         <a class="btn primary" href="https://github.com/NotY215/Vayu/releases/download/V0.1-Alpha/Vayu-Alpha-Release-V01.zip" data-vayu-download>↓ Download latest Alpha</a>
         <a class="btn ghost" href="https://github.com/NotY215/Vayu" target="_blank" rel="noopener">⌘ Source</a>
         <button class="btn ghost hard-refresh-btn" type="button" data-hard-refresh><span class="hard-refresh-icon">⟳</span><span class="hard-refresh-text">Hard refresh</span></button>
