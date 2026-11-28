@@ -29,3 +29,7 @@ The website reflects the current Vayu codebase and its in-repository VIB archite
 - [Citation](CITATION.cff)
 - [Governance](GOVERNANCE.md)
 - [License](LICENSE)
+
+## VS Code Extension
+
+Install **Vayu Official** from the [Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=NotY215.vayu-Official).
