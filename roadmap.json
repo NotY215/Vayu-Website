@@ -1,19 +1,19 @@
 {
   "_readme": {
     "title": "Vayu + VIB Integrator Roadmap",
-    "source": "Synchronized from the current NotY215/Vayu Roadmap.md and codebase on 2026-10-30.",
-    "status_policy": "Use only completed, working, planned, and vacation as status values. Phase 10 is the current working phase. Native machine-code generation remains planned; implemented VIR execution and .vye packaging do not mean native code generation is complete.",
+    "source": "Updated from the supplied Vayu Phase 10 Integrator slice breakdown on 2026-12-05.",
+    "status_policy": "Use completed, working, planned, and next for Phase 10 slices. Phase 10 remains the current working phase. A next slice is queued immediately after the current drop; planned slices have not started.",
     "phase_status": {
       "completed": "Implemented and accepted with evidence in the core roadmap.",
       "working": "Currently being implemented or investigated.",
       "planned": "Accepted future work that has not started.",
       "vacation": "Temporarily paused by project decision."
     },
-    "notes": "Synchronized with the newest core repository roadmap: phases 0 through 9 are completed; Phase 10 is working on built-ins and additional language coverage; phases 11 through 14 remain planned. The VIB VIR subset, verifier, control flow, collections, modules, .vye packaging, Integrator dispatch, and opt-in artifact caching are implemented as documented. Native machine-code generation is still planned. Do not imply all interpreter/VM features are supported by VIB."
+    "notes": "Phase 10 is organized into the Integrator delivery slices 10A.1 through 10A.4 and the feature groups 10B through 10F. 10A.1 is complete on Integrator; 10A.2 is the current drop; 10A.3 is next; all remaining slices are planned. Earlier phases remain completed and phases 11 through 14 remain planned."
   },
   "repo": "NotY215/Vayu",
   "site": "https://vayu.gt.tc",
-  "updated": "2026-10-30",
+  "updated": "2026-12-05",
   "currentPhase": 10,
   "phases": [
     {
@@ -356,20 +356,63 @@
     },
     {
       "id": 10,
-      "name": "Advanced language features and system APIs",
-      "description": "Expand built-ins and additional language coverage. Classes, exceptions, generators and closures remain pending until their individual tests pass.",
+      "name": "Integrator language coverage and system APIs",
+      "description": "Deliver the remaining language and runtime surface in ordered Integrator slices. The pre-10 baseline is complete; the current drop covers host/shell behavior and core built-ins, followed by richer collections, exception lowering, classes, closures, generators, pointers/unsafe features, and standard-library operations.",
       "status": "working",
       "subphases": [
         {
-          "id": "10.1",
-          "name": "Implement built-ins and expand language coverage, with separate tests for each feature group.",
-          "description": "WORKING. input/read_int built-ins and for-in over lists are in progress or implemented in the current branch; classes, try/except, generators and closures remain pending Integrator features.",
+          "id": "10A.1",
+          "name": "Core data, operators, control flow, and functions",
+          "description": "Pre-10 baseline. Completed and accepted on Integrator.",
+          "status": "completed"
+        },
+        {
+          "id": "10A.2",
+          "name": "Host/shell, abs/min/max/exit, and list.pop",
+          "description": "Current Integrator drop. Host and shell integration plus the listed built-ins and list.pop are in progress.",
           "status": "working"
         },
         {
-          "id": "10.2",
-          "name": "Implement system APIs and standard-library surface relevant to the Integrator subset.",
-          "description": "Planned: expand system APIs and standard-library coverage after individual feature groups have conformance tests.",
+          "id": "10A.3",
+          "name": "Richer collections: map operations and list helpers",
+          "description": "Next Integrator slice after the current 10A.2 drop.",
+          "status": "planned",
+          "displayStatus": "NEXT"
+        },
+        {
+          "id": "10A.4",
+          "name": "Exception lowering: try, raise, and handlers",
+          "description": "Planned exception syntax lowering and handler support.",
+          "status": "planned"
+        },
+        {
+          "id": "10B",
+          "name": "Classes, methods, and fields",
+          "description": "Planned class feature group, including methods and fields.",
+          "status": "planned"
+        },
+        {
+          "id": "10C",
+          "name": "Closures and lambdas",
+          "description": "Planned closure capture and lambda support.",
+          "status": "planned"
+        },
+        {
+          "id": "10D",
+          "name": "Generators",
+          "description": "Planned generator feature group.",
+          "status": "planned"
+        },
+        {
+          "id": "10E",
+          "name": "Pointers and unsafe surface",
+          "description": "Planned pointer and explicitly unsafe language surface.",
+          "status": "planned"
+        },
+        {
+          "id": "10F",
+          "name": "Standard-library operations on Integrator",
+          "description": "Planned standard-library operation coverage through Integrator.",
           "status": "planned"
         }
       ]
