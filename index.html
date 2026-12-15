@@ -16,6 +16,27 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/css/main.css">
+
+<style id="holiday-break-theme">
+#holiday-break{position:relative;isolation:isolate;overflow:hidden;margin:34px auto 0;max-width:900px;padding:30px 26px;border:1px solid rgba(115,190,255,.24);border-radius:24px;background:linear-gradient(135deg,rgba(11,31,55,.94),rgba(34,19,57,.92) 55%,rgba(8,42,52,.94));box-shadow:0 22px 70px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08);text-align:center}
+#holiday-break:before,#holiday-break:after{content:"";position:absolute;inset:-50%;z-index:-1;pointer-events:none;background:repeating-conic-gradient(from 0deg,transparent 0 9deg,rgba(255,211,112,.12) 10deg 10.5deg,transparent 11deg 20deg);animation:holiday-rays 36s linear infinite}
+#holiday-break:after{inset:0;background:radial-gradient(circle at 15% 20%,rgba(74,180,255,.2),transparent 28%),radial-gradient(circle at 85% 80%,rgba(255,91,151,.18),transparent 30%);animation:none}
+#holiday-break .holiday-kicker{display:inline-flex;gap:9px;align-items:center;padding:7px 13px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(255,255,255,.07);font:600 11px/1.2 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#ffdca0}
+#holiday-break h2{margin:16px 0 8px;font:700 clamp(25px,4vw,38px)/1.12 'Space Grotesk',sans-serif;color:#f6f8ff}
+#holiday-break p{max-width:650px;margin:0 auto;color:rgba(235,242,255,.78);line-height:1.65}
+#holiday-break .holiday-highlight{color:#ffe1a8;font-weight:700}
+#holiday-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:570px;margin:24px auto 10px}
+#holiday-countdown .time-unit{padding:13px 8px;border:1px solid rgba(255,255,255,.13);border-radius:15px;background:rgba(2,10,25,.42);box-shadow:inset 0 1px rgba(255,255,255,.06)}
+#holiday-countdown strong{display:block;font:700 clamp(25px,5vw,36px)/1 'IBM Plex Mono',monospace;color:#fff;text-shadow:0 0 22px rgba(91,190,255,.3);font-variant-numeric:tabular-nums}
+#holiday-countdown span{display:block;margin-top:8px;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#9eb8d8}
+#holiday-break .holiday-foot{margin-top:13px;font-size:12px;color:#a8bed8}
+.holiday-sparkles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.holiday-sparkles i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe4a6;box-shadow:0 0 12px 3px rgba(255,211,125,.65);animation:holiday-twinkle 2.6s ease-in-out infinite}
+.holiday-sparkles i:nth-child(1){left:8%;top:24%}.holiday-sparkles i:nth-child(2){left:91%;top:19%;animation-delay:.7s}.holiday-sparkles i:nth-child(3){left:16%;top:82%;animation-delay:1.2s}.holiday-sparkles i:nth-child(4){left:84%;top:76%;animation-delay:1.8s}.holiday-sparkles i:nth-child(5){left:50%;top:9%;animation-delay:.4s}
+@keyframes holiday-rays{to{transform:rotate(360deg)}}@keyframes holiday-twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+@media(max-width:520px){#holiday-break{padding:24px 15px;border-radius:19px}#holiday-countdown{gap:6px}#holiday-countdown .time-unit{padding:12px 4px}#holiday-countdown span{font-size:9px;letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){#holiday-break:before,.holiday-sparkles i{animation:none!important}}
+</style>
 </head>
 <body data-vayu-defer data-page="home">
 <canvas id="particles"></canvas>
@@ -47,6 +68,21 @@
         <div class="speed-chip"><strong>Interpreter + VM</strong><span>current execution routes</span></div>
         <div class="speed-chip"><strong>10</strong><span>built-ins and language coverage in progress</span></div>
       </div>
+
+
+      <section id="holiday-break" aria-labelledby="holiday-title">
+        <div class="holiday-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="holiday-kicker">❄ WINTER BREAK · CHRISTMAS & NEW YEAR ✦</span>
+        <h2 id="holiday-title">A little pause. A fresh year ahead.</h2>
+        <p><span class="holiday-highlight">NOTY215 is on vacation.</span> Development updates and new commits across Vayu will resume after <b>4 January 2027</b>. Thanks for being part of the journey. See you in the new year!</p>
+        <div id="holiday-countdown" role="timer" aria-live="off" aria-label="Time remaining until January 5, 2027">
+          <div class="time-unit"><strong data-time="days">--</strong><span>DAYS</span></div>
+          <div class="time-unit"><strong data-time="hours">--</strong><span>HOURS</span></div>
+          <div class="time-unit"><strong data-time="minutes">--</strong><span>MINUTES</span></div>
+          <div class="time-unit"><strong data-time="seconds">--</strong><span>SECONDS</span></div>
+        </div>
+        <p class="holiday-foot" data-holiday-status>Countdown to 5 January 2027 · 00:00 IST</p>
+      </section>
 
       <div class="gh-live-stats" data-gh-stats>
         <div class="gh-live-stat">
@@ -92,6 +128,10 @@
   </div>
 </div>
 
+
+<script id="holiday-countdown-script">
+(()=>{const root=document.getElementById('holiday-break');if(!root)return;const end=Date.parse('2027-01-05T00:00:00+05:30');const fields=['days','hours','minutes','seconds'];const tick=()=>{let left=Math.max(0,end-Date.now());const values=[Math.floor(left/86400000),Math.floor(left%86400000/3600000),Math.floor(left%3600000/60000),Math.floor(left%60000/1000)];fields.forEach((key,i)=>{const node=root.querySelector('[data-time="'+key+'"]');if(node)node.textContent=String(values[i]).padStart(2,'0')});if(left===0){const status=root.querySelector('[data-holiday-status]');if(status)status.textContent='The break countdown is complete. Development updates are scheduled to resume from 5 January 2027.';}};tick();window.setInterval(tick,1000)})();
+</script>
 <script src="/js/layout.js"></script>
 </body>
 </html>
