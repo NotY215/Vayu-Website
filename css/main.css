@@ -3308,3 +3308,11 @@ body.holiday-party-theme .card,body.holiday-party-theme .speed-chip{border-color
 body.holiday-party-theme footer{border-top-color:rgba(255,205,120,.2)}
 @keyframes holiday-ambient{from{opacity:.65}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){body.holiday-party-theme::before{animation:none}}
+
+
+
+/* Deluxe Christmas decorations are injected by the shared holiday runtime. */
+body.holiday-party-theme .site-header,body.holiday-party-theme .vayu-topbar{position:relative;z-index:35}
+body.holiday-party-theme main,body.holiday-party-theme .container{position:relative}
+body.holiday-party-theme .button,body.holiday-party-theme .btn{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+body.holiday-party-theme .button:hover,body.holiday-party-theme .btn:hover{filter:saturate(1.2) brightness(1.08)}
