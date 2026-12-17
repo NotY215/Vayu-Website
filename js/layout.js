@@ -952,3 +952,21 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
+
+
+/* Add a freely licensed animated Santa sleigh rider from Wikimedia Commons. */
+(function(){
+  function addSanta(){
+    var host=document.querySelector('#holiday-deluxe-layer .holiday-santa span');
+    if(!host || host.querySelector('.holiday-santa-art')) return;
+    var img=document.createElement('img');
+    img.className='holiday-santa-art';
+    img.src='https://commons.wikimedia.org/wiki/Special:FilePath/Santa_on_reindeer.gif';
+    img.alt='';
+    img.width=64;img.height=78;
+    img.loading='eager';
+    img.style.cssText='width:64px;height:78px;object-fit:contain;vertical-align:middle;filter:drop-shadow(0 4px 10px rgba(255,210,130,.45));';
+    host.insertBefore(img,host.firstChild);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addSanta,{once:true});else addSanta();
+})();
