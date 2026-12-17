@@ -839,3 +839,116 @@
     boot();
   }
 })();
+
+
+/* === DELUXE HOLIDAY EXPERIENCE: trees, Santa, gifts, snow, fireworks + opt-in bells === */
+(function(){
+  'use strict';
+  var endAt = Date.parse('2027-01-02T00:00:00+05:30');
+  if (Date.now() >= endAt || document.getElementById('holiday-deluxe-layer')) return;
+
+  function boot(){
+    if (!document.body || Date.now() >= endAt || document.getElementById('holiday-deluxe-layer')) return;
+    var style = document.createElement('style');
+    style.id = 'holiday-deluxe-style';
+    style.textContent = [
+      'body.holiday-party-theme{--holiday-gold:#ffd166;--holiday-red:#ff617d;--holiday-green:#49d69a;}',
+      '#holiday-deluxe-layer{position:fixed;inset:0;z-index:26;pointer-events:none;overflow:hidden;isolation:isolate;}',
+      '#holiday-deluxe-layer .holiday-lights{position:absolute;top:0;left:0;width:100%;height:34px;opacity:.95;background:radial-gradient(circle at 4% 13px,#ffdf70 0 4px,transparent 5px),radial-gradient(circle at 12% 17px,#ff6b8a 0 4px,transparent 5px),radial-gradient(circle at 20% 12px,#72e7ff 0 4px,transparent 5px),radial-gradient(circle at 28% 17px,#8cf0b4 0 4px,transparent 5px),radial-gradient(circle at 36% 12px,#ffdf70 0 4px,transparent 5px),radial-gradient(circle at 44% 17px,#ff6b8a 0 4px,transparent 5px),radial-gradient(circle at 52% 12px,#72e7ff 0 4px,transparent 5px),radial-gradient(circle at 60% 17px,#8cf0b4 0 4px,transparent 5px),radial-gradient(circle at 68% 12px,#ffdf70 0 4px,transparent 5px),radial-gradient(circle at 76% 17px,#ff6b8a 0 4px,transparent 5px),radial-gradient(circle at 84% 12px,#72e7ff 0 4px,transparent 5px),radial-gradient(circle at 92% 17px,#8cf0b4 0 4px,transparent 5px),linear-gradient(175deg,transparent 0 8px,rgba(220,235,255,.35) 9px 10px,transparent 11px);filter:drop-shadow(0 0 5px #ffd166);animation:holiday-twinkle 2s ease-in-out infinite alternate;}',
+      '#holiday-deluxe-layer .holiday-tree{position:absolute;bottom:-12px;width:clamp(78px,10vw,138px);height:auto;max-height:25vh;object-fit:contain;filter:drop-shadow(0 0 16px rgba(255,205,100,.5));opacity:.92;}',
+      '#holiday-deluxe-layer .holiday-tree.left{left:8px;}#holiday-deluxe-layer .holiday-tree.right{right:8px;transform:scaleX(-1);}',
+      '#holiday-deluxe-layer .holiday-santa{position:absolute;top:54px;left:-130px;font-size:clamp(38px,5vw,64px);white-space:nowrap;filter:drop-shadow(0 5px 12px rgba(255,210,130,.4));animation:holiday-santa-flight 27s linear infinite;}',
+      '#holiday-deluxe-layer .holiday-santa span{display:inline-block;animation:holiday-bob 1.8s ease-in-out infinite;}',
+      '#holiday-deluxe-layer .holiday-sticker{position:absolute;font-size:clamp(25px,3.2vw,42px);filter:drop-shadow(0 4px 12px rgba(0,0,0,.25));animation:holiday-float 4s ease-in-out infinite;}',
+      '#holiday-deluxe-layer .holiday-sticker.bell{top:48px;left:3%;}#holiday-deluxe-layer .holiday-sticker.gift{top:46px;right:3%;animation-delay:-1.7s;}',
+      '#holiday-deluxe-layer .holiday-sticker.candy{bottom:19%;left:2%;animation-delay:-2.4s;}#holiday-deluxe-layer .holiday-sticker.star{bottom:20%;right:2%;animation-delay:-.8s;}',
+      '#holiday-deluxe-layer .holiday-snow{position:absolute;inset:0;opacity:.24;background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(2px 2px at 100px 80px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 180px 150px,#fff 98%,transparent),radial-gradient(2px 2px at 260px 45px,#fff 98%,transparent);background-size:300px 220px;animation:holiday-snowfall 16s linear infinite;}',
+      '#holiday-deluxe-layer canvas{position:absolute;inset:0;width:100%;height:100%;}',
+      '#holiday-audio-toggle{position:fixed;right:18px;bottom:18px;z-index:1200;pointer-events:auto;border:1px solid rgba(255,218,130,.55);border-radius:999px;padding:11px 15px;background:linear-gradient(135deg,rgba(23,91,65,.96),rgba(111,35,58,.96));color:#fff7dc;font:700 13px/1.2 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.32),0 0 20px rgba(255,205,100,.18);cursor:pointer;backdrop-filter:blur(12px);}',
+      '#holiday-audio-toggle:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(255,205,100,.25);}',
+      '#holiday-audio-credit{position:fixed;right:18px;bottom:62px;z-index:1200;color:#fff2cf;background:rgba(8,15,24,.86);padding:5px 8px;border-radius:7px;font:10px/1.4 system-ui,sans-serif;pointer-events:none;}',
+      '#holiday-welcome{position:relative;z-index:2;text-align:center;padding:9px 14px;background:linear-gradient(90deg,rgba(91,20,43,.97),rgba(15,91,65,.97),rgba(91,20,43,.97));color:#fff1cb;border-bottom:1px solid rgba(255,218,130,.35);font:700 13px/1.45 system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 1px 10px rgba(255,220,150,.3);}',
+      '@keyframes holiday-twinkle{from{opacity:.62;filter:drop-shadow(0 0 3px #ffd166)}to{opacity:1;filter:drop-shadow(0 0 10px #ffd166)}}',
+      '@keyframes holiday-santa-flight{0%{transform:translateX(0)}100%{transform:translateX(calc(100vw + 280px))}}',
+      '@keyframes holiday-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}',
+      '@keyframes holiday-float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-13px) rotate(8deg)}}',
+      '@keyframes holiday-snowfall{from{background-position:0 -220px,80px -220px,160px -220px,240px -220px}to{background-position:0 900px,80px 900px,160px 900px,240px 900px}}',
+      '@media(max-width:700px){#holiday-deluxe-layer .holiday-tree{width:76px;opacity:.7}#holiday-deluxe-layer .holiday-sticker.candy,#holiday-deluxe-layer .holiday-sticker.star{display:none}#holiday-audio-toggle{right:10px;bottom:10px;padding:9px 12px}}',
+      '@media(prefers-reduced-motion:reduce){#holiday-deluxe-layer *,#holiday-audio-toggle{animation:none!important;transition:none!important}}'
+    ].join('');
+    document.head.appendChild(style);
+
+    var layer = document.createElement('div');
+    layer.id = 'holiday-deluxe-layer';
+    layer.setAttribute('aria-hidden','true');
+    layer.innerHTML = '<div class="holiday-lights"></div><div class="holiday-snow"></div><div class="holiday-santa"><span>🎅 🛷 🦌</span></div><div class="holiday-sticker bell">🔔</div><div class="holiday-sticker gift">🎁</div><div class="holiday-sticker candy">🍬</div><div class="holiday-sticker star">⭐</div><img class="holiday-tree left" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/500px-Xmas_tree_animated.gif"><img class="holiday-tree right" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/500px-Xmas_tree_animated.gif"><canvas id="holiday-fireworks"></canvas>';
+    document.body.appendChild(layer);
+
+    var banner = document.createElement('div');
+    banner.id = 'holiday-welcome';
+    banner.textContent = '🎄 ✨ SEASON OF CELEBRATION · MERRY CHRISTMAS & HAPPY NEW YEAR · SPREAD THE JOY ✨ 🎁';
+    document.body.insertBefore(banner,document.body.firstChild);
+
+    var sound = document.createElement('audio');
+    sound.id = 'holiday-jingle-audio';
+    sound.preload = 'none';
+    sound.loop = true;
+    sound.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/WWS_Santa8217sToyfactory.ogg';
+    document.body.appendChild(sound);
+    var soundButton = document.createElement('button');
+    soundButton.id = 'holiday-audio-toggle';
+    soundButton.type = 'button';
+    soundButton.textContent = '🔔 Enable jingle bells';
+    soundButton.setAttribute('aria-pressed','false');
+    soundButton.title = 'Play or pause the Wikimedia Commons Christmas bell recording';
+    document.body.appendChild(soundButton);
+    var credit = document.createElement('div');
+    credit.id = 'holiday-audio-credit';
+    credit.textContent = 'Audio: Work With Sounds / La Fonderie · CC BY 4.0';
+    document.body.appendChild(credit);
+    soundButton.addEventListener('click',function(){
+      if(sound.paused){
+        sound.play().then(function(){soundButton.textContent='🔕 Turn bells off';soundButton.setAttribute('aria-pressed','true');})
+          .catch(function(){soundButton.textContent='🔔 Tap to retry bells';});
+      }else{sound.pause();soundButton.textContent='🔔 Enable jingle bells';soundButton.setAttribute('aria-pressed','false');}
+    });
+
+    var canvas=document.getElementById('holiday-fireworks');
+    var ctx=canvas.getContext('2d');
+    var w=0,h=0,dpr=1,bursts=[],lastLaunch=0,raf=0;
+    var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function resize(){dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+    function launch(now){
+      var x=w*(.12+Math.random()*.76), target=h*(.12+Math.random()*.43);
+      bursts.push({x:x,y:h+10,tx:x+(Math.random()-.5)*70,ty:target,age:0,phase:'rise',particles:[],hue:Math.floor(Math.random()*360)});
+    }
+    function frame(now){
+      if(Date.now()>=endAt){cleanup();return;}
+      ctx.clearRect(0,0,w,h);
+      if(now-lastLaunch>1450){launch(now);lastLaunch=now;}
+      for(var i=bursts.length-1;i>=0;i--){
+        var b=bursts[i];
+        if(b.phase==='rise'){
+          b.x+=(b.tx-b.x)*.035;b.y+=(b.ty-b.y)*.055;b.age++;
+          ctx.beginPath();ctx.moveTo(b.x,b.y+18);ctx.lineTo(b.x,b.y+38);ctx.strokeStyle='rgba(255,225,170,.8)';ctx.lineWidth=2;ctx.stroke();
+          if(b.age>34){b.phase='burst';for(var j=0;j<34;j++){var a=Math.PI*2*j/34+(Math.random()-.5)*.16;var speed=1.1+Math.random()*3.1;b.particles.push({x:b.x,y:b.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:38+Math.random()*22,max:60,size:1+Math.random()*2.2});}}
+        }else{
+          for(var k=b.particles.length-1;k>=0;k--){var p=b.particles[k];p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle='hsl('+b.hue+',100%,68%)';ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life<=0)b.particles.splice(k,1);}
+          ctx.globalAlpha=1;
+          if(!b.particles.length)bursts.splice(i,1);
+        }
+      }
+      raf=requestAnimationFrame(frame);
+    }
+    function cleanup(){
+      cancelAnimationFrame(raf);sound.pause();sound.removeAttribute('src');sound.load();
+      layer.remove();banner.remove();soundButton.remove();credit.remove();style.remove();
+      document.body.classList.remove('holiday-party-theme');
+    }
+    resize();window.addEventListener('resize',resize,{passive:true});
+    if(!reduced)raf=requestAnimationFrame(frame);
+    window.setTimeout(cleanup,Math.max(0,endAt-Date.now()));
+    window.addEventListener('pagehide',function(){cancelAnimationFrame(raf);sound.pause();},{once:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
