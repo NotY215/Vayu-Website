@@ -3296,3 +3296,15 @@ input:focus, textarea:focus, select:focus, .search-input:focus {
 .navlinks a[hidden],.navlinks a[aria-current="page"]{display:none!important}
 @media(min-width:761px){.nav-hamburger{display:none!important}.navlinks{display:flex!important}}
 @media(max-width:760px){.nav-hamburger{display:none!important}.navlinks{display:flex!important;flex:1;min-width:0}.nav-actions{margin-left:auto}}
+
+
+/* Temporary Christmas / New Year celebration theme (expires 2 Jan 2027, 00:00 IST). */
+body.holiday-party-theme::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 8% 5%,rgba(255,190,92,.105),transparent 28%),radial-gradient(ellipse at 92% 8%,rgba(255,91,142,.09),transparent 27%),radial-gradient(ellipse at 50% 100%,rgba(93,220,255,.075),transparent 35%);animation:holiday-ambient 9s ease-in-out infinite alternate}
+body.holiday-party-theme .vayu-topbar,body.holiday-party-theme nav{border-bottom-color:rgba(255,205,120,.28);box-shadow:0 5px 30px rgba(255,170,75,.06)}
+body.holiday-party-theme .btn.primary{background:linear-gradient(120deg,#f6bd65,#e9788c 55%,#8b7bff);box-shadow:0 7px 28px rgba(238,150,111,.2)}
+body.holiday-party-theme .eyebrow,body.holiday-party-theme .page-phase{border-color:rgba(255,205,120,.25)}
+body.holiday-party-theme .dot{background:#ffd166;box-shadow:0 0 14px #ffd166}
+body.holiday-party-theme .card,body.holiday-party-theme .speed-chip{border-color:rgba(255,205,120,.17)}
+body.holiday-party-theme footer{border-top-color:rgba(255,205,120,.2)}
+@keyframes holiday-ambient{from{opacity:.65}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){body.holiday-party-theme::before{animation:none}}
