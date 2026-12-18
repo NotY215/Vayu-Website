@@ -970,3 +970,46 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addSanta,{once:true});else addSanta();
 })();
+
+
+/* MyInstants visitor-triggered soundboard: the two requested original sound buttons. */
+(function(){
+  function mountMyInstantsSoundboard(){
+    if(!document.body || document.getElementById('holiday-myinstants-launcher')) return;
+    var legacy=document.getElementById('holiday-audio-toggle');
+    var legacyAudio=document.getElementById('holiday-jingle-audio');
+    var legacyCredit=document.getElementById('holiday-audio-credit');
+    if(legacy) legacy.remove();
+    if(legacyAudio){legacy.pause();legacy.remove();}
+    if(legacyCredit) legacyCredit.remove();
+
+    var launcher=document.createElement('button');
+    launcher.id='holiday-myinstants-launcher';
+    launcher.type='button';
+    launcher.textContent='🔊 Christmas sounds';
+    launcher.setAttribute('aria-expanded','false');
+    launcher.style.cssText='position:fixed;right:18px;bottom:18px;z-index:1300;border:1px solid rgba(255,218,130,.65);border-radius:999px;padding:12px 17px;background:linear-gradient(135deg,#175b41,#6f233a);color:#fff7dc;font:700 13px system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.32),0 0 20px rgba(255,205,100,.2);cursor:pointer;';
+
+    var panel=document.createElement('section');
+    panel.id='holiday-myinstants-panel';
+    panel.hidden=true;
+    panel.setAttribute('aria-label','Christmas sound buttons');
+    panel.style.cssText='position:fixed;right:18px;bottom:70px;z-index:1300;width:min(290px,calc(100vw - 28px));padding:14px;border:1px solid rgba(255,218,130,.5);border-radius:16px;background:rgba(13,22,29,.97);color:#fff4d6;box-shadow:0 14px 42px rgba(0,0,0,.42);backdrop-filter:blur(14px);font:13px/1.4 system-ui,sans-serif;';
+    panel.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px"><strong>🎄 Christmas soundboard</strong><button type="button" id="holiday-myinstants-close" aria-label="Close soundboard" style="border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer">×</button></div><div style="display:flex;gap:12px;justify-content:space-around;align-items:flex-start;flex-wrap:wrap"><div style="width:116px;text-align:center"><div style="font-weight:700;margin-bottom:4px">🔔 Bells</div><iframe title="Christmas bells sound button" src="https://www.myinstants.com/instant/christmas-bells-91179/embed/" width="110" height="200" frameborder="0" scrolling="no" loading="lazy" allow="autoplay"></iframe></div><div style="width:116px;text-align:center"><div style="font-weight:700;margin-bottom:4px">🎅 Santa says</div><iframe title="Ho ho ho Merry Christmas sound button" src="https://www.myinstants.com/instant/ho-ho-ho-merry-christmas-83131/embed/" width="110" height="200" frameborder="0" scrolling="no" loading="lazy" allow="autoplay"></iframe></div></div><div style="font-size:10px;opacity:.72;text-align:center;margin-top:8px">Sounds play only when you press their buttons. Sound buttons hosted by MyInstants.</div>';
+
+    document.body.appendChild(panel);
+    document.body.appendChild(launcher);
+    function toggle(force){
+      var open=typeof force==='boolean'?force:panel.hidden;
+      panel.hidden=!open;
+      launcher.setAttribute('aria-expanded',String(open));
+      launcher.textContent=open?'🔊 Close soundboard':'🔊 Christmas sounds';
+    }
+    launcher.addEventListener('click',function(){toggle();});
+    panel.querySelector('#holiday-myinstants-close').addEventListener('click',function(){toggle(false);});
+    var expiry=Date.parse('2027-01-02T00:00:00+05:30');
+    window.setTimeout(function(){panel.remove();launcher.remove();},Math.max(0,expiry-Date.now()));
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountMyInstantsSoundboard,{once:true});
+  else mountMyInstantsSoundboard();
+})();
