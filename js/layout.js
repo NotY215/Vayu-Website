@@ -1013,3 +1013,143 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountMyInstantsSoundboard,{once:true});
   else mountMyInstantsSoundboard();
 })();
+
+
+
+/* New Year 2027 theme: remove all Christmas/Santa/soundboard UI and mount interactive fireworks. */
+(function(){
+  function mountNewYearTheme(){
+    if(!document.body || document.getElementById('newyear-2027-layer')) return;
+    [
+      'holiday-deluxe-layer','holiday-welcome','holiday-audio-toggle',
+      'holiday-jingle-audio','holiday-audio-credit','holiday-myinstants-launcher',
+      'holiday-myinstants-panel'
+    ].forEach(function(id){
+      var node=document.getElementById(id);
+      if(node){if(node.pause)node.pause();node.remove();}
+    });
+    document.querySelectorAll('style').forEach(function(node){
+      if(node.textContent && (node.textContent.indexOf('holiday-deluxe-layer')!==-1 ||
+          node.textContent.indexOf('holiday-welcome')!==-1)) node.remove();
+    });
+    document.body.classList.remove('holiday-party-theme');
+
+    var expiry=Date.parse('2027-01-02T00:00:00+05:30');
+    if(Date.now()>=expiry) return;
+
+    var style=document.createElement('style');
+    style.id='newyear-2027-style';
+    style.textContent=
+      '#newyear-2027-layer{position:fixed;inset:0;z-index:1200;pointer-events:none;overflow:hidden;font-family:system-ui,sans-serif}' +
+      '#newyear-2027-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}' +
+      '#newyear-2027-banner{position:fixed;z-index:1201;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:11px 20px;border:1px solid rgba(255,220,140,.7);border-radius:18px;background:linear-gradient(110deg,rgba(10,24,55,.94),rgba(55,20,78,.94),rgba(10,48,65,.94));color:#fff5cf;text-align:center;font-size:clamp(12px,2vw,16px);font-weight:800;letter-spacing:.06em;box-shadow:0 8px 35px rgba(0,0,0,.3),0 0 25px rgba(255,205,90,.2);backdrop-filter:blur(10px);pointer-events:none}' +
+      '#newyear-2027-banner .ny-year{color:#ffd36d;text-shadow:0 0 15px rgba(255,211,109,.65)}' +
+      '#newyear-2027-controls{position:fixed;z-index:1202;right:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}' +
+      '#newyear-2027-controls button{border:1px solid rgba(255,220,140,.72);border-radius:999px;padding:11px 15px;background:linear-gradient(135deg,#152c58,#54235e);color:#fff6d9;font:700 12px system-ui,sans-serif;box-shadow:0 7px 24px rgba(0,0,0,.32);cursor:pointer;backdrop-filter:blur(10px)}' +
+      '#newyear-2027-controls button:focus-visible{outline:3px solid #ffe28a;outline-offset:3px}' +
+      '#newyear-2027-caption{position:fixed;z-index:1201;left:16px;bottom:18px;color:#fff1c7;font:700 11px system-ui,sans-serif;text-shadow:0 2px 8px #000;pointer-events:none}' +
+      '@media(max-width:600px){#newyear-2027-banner{top:8px;padding:9px 12px;letter-spacing:.02em}#newyear-2027-controls{right:10px;bottom:10px;left:10px;justify-content:center}#newyear-2027-controls button{padding:10px 12px}#newyear-2027-caption{display:none}}' +
+      '@media(prefers-reduced-motion:reduce){#newyear-2027-layer *{animation:none!important;transition:none!important}}';
+    document.head.appendChild(style);
+
+    var layer=document.createElement('div');
+    layer.id='newyear-2027-layer';
+    layer.setAttribute('aria-hidden','true');
+    layer.innerHTML='<canvas id="newyear-2027-canvas"></canvas>';
+    document.body.appendChild(layer);
+
+    var banner=document.createElement('div');
+    banner.id='newyear-2027-banner';
+    banner.innerHTML='✨ WELCOME <span class="ny-year">2027</span> · NEW YEAR, NEW BEGINNINGS · LET THE SKY SHINE ✨';
+    document.body.appendChild(banner);
+
+    var controls=document.createElement('div');
+    controls.id='newyear-2027-controls';
+    controls.innerHTML='<button type="button" id="newyear-launch">🎆 Launch fireworks</button><button type="button" id="newyear-style">Design: Starburst ✦</button>';
+    document.body.appendChild(controls);
+
+    var caption=document.createElement('div');
+    caption.id='newyear-2027-caption';
+    caption.textContent='Tap “Launch fireworks” to create your own display';
+    document.body.appendChild(caption);
+
+    var canvas=document.getElementById('newyear-2027-canvas');
+    var ctx=canvas.getContext('2d');
+    var w=0,h=0,dpr=1,bursts=[],raf=0,lastAuto=0,styleIndex=0;
+    var reduced=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var styles=['Starburst ✦','Golden ring ◎','Spiral galaxy ✧'];
+    function resize(){
+      dpr=Math.min(window.devicePixelRatio||1,1.5);
+      w=window.innerWidth;h=window.innerHeight;
+      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function launch(x,y,kind){
+      var hue=[45,190,285,335,125][Math.floor(Math.random()*5)];
+      var count=kind===1?56:kind===2?72:48;
+      var particles=[];
+      for(var i=0;i<count;i++){
+        var angle=(Math.PI*2*i/count)+(Math.random()-.5)*.08;
+        var speed=kind===1?2.25:kind===2?1.15+(i/count)*2.5:1.4+Math.random()*2.6;
+        if(kind===0 && i%2===0)speed*=.55;
+        if(kind===2)angle+=i*.035;
+        particles.push({x:x,y:y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+          life:48+Math.random()*28,max:76,size:1.2+Math.random()*2.2,
+          hue:hue+(Math.random()*28-14),twinkle:Math.random()>.55});
+      }
+      bursts.push({x:x,y:y,particles:particles,ring:kind===1,age:0});
+      if(reduced){
+        ctx.save();
+        particles.forEach(function(p){ctx.fillStyle='hsl('+p.hue+',100%,70%)';ctx.beginPath();ctx.arc(x+Math.cos(Math.atan2(p.vy,p.vx))*35,y+Math.sin(Math.atan2(p.vy,p.vx))*35,2,0,Math.PI*2);ctx.fill();});
+        ctx.restore();
+        window.setTimeout(function(){ctx.clearRect(0,0,w,h);},900);
+      }
+    }
+    function frame(now){
+      if(Date.now()>=expiry){cleanup();return;}
+      ctx.clearRect(0,0,w,h);
+      if(now-lastAuto>1850){
+        launch(w*(.12+Math.random()*.76),h*(.16+Math.random()*.48),Math.floor(Math.random()*3));
+        lastAuto=now;
+      }
+      for(var i=bursts.length-1;i>=0;i--){
+        var b=bursts[i];b.age++;
+        if(b.ring){
+          ctx.beginPath();ctx.arc(b.x,b.y,Math.min(80,b.age*2.2),0,Math.PI*2);
+          ctx.strokeStyle='rgba(255,220,120,'+Math.max(0,1-b.age/36)+')';ctx.lineWidth=2;ctx.stroke();
+        }
+        for(var j=b.particles.length-1;j>=0;j--){
+          var p=b.particles[j];p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.988;p.life--;
+          var alpha=Math.max(0,p.life/p.max);
+          ctx.globalAlpha=alpha;
+          ctx.fillStyle='hsl('+p.hue+',100%,'+(p.twinkle?'76%':'62%')+')';
+          ctx.beginPath();ctx.arc(p.x,p.y,p.size*(p.twinkle?(p.life%8<4?1.5:0.75):1),0,Math.PI*2);ctx.fill();
+          if(p.life<=0)b.particles.splice(j,1);
+        }
+        ctx.globalAlpha=1;
+        if(!b.particles.length)bursts.splice(i,1);
+      }
+      raf=requestAnimationFrame(frame);
+    }
+    function cleanup(){
+      cancelAnimationFrame(raf);
+      layer.remove();banner.remove();controls.remove();caption.remove();style.remove();
+    }
+    document.getElementById('newyear-launch').addEventListener('click',function(){
+      launch(w*(.2+Math.random()*.6),h*(.18+Math.random()*.48),styleIndex);
+    });
+    document.getElementById('newyear-style').addEventListener('click',function(){
+      styleIndex=(styleIndex+1)%styles.length;
+      this.textContent='Design: '+styles[styleIndex];
+      caption.textContent='Selected '+styles[styleIndex]+' · press Launch fireworks';
+    });
+    resize();
+    window.addEventListener('resize',resize,{passive:true});
+    if(!reduced)raf=requestAnimationFrame(frame);
+    else caption.textContent='Reduced-motion mode · launch a static fireworks design';
+    window.setTimeout(cleanup,Math.max(0,expiry-Date.now()));
+    window.addEventListener('pagehide',function(){cancelAnimationFrame(raf);},{once:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountNewYearTheme,{once:true});
+  else mountNewYearTheme();
+})();
